@@ -1,0 +1,28 @@
+# dependencies
+node_modules/
+
+# environment dan rahasia
+.env
+.env.*
+!.env.example
+
+# hasil build
+dist/
+build/
+coverage/
+.turbo/
+*.tsbuildinfo
+
+# log
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# data lokal
+.docker-data/
+*.local
+
+# sistem dan editor
+Thumbs.db
+.DS_Store
+.idea/
