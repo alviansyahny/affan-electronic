@@ -195,7 +195,7 @@ Angka pasti diisi saat hosting dipilih.
 - **M0, hari 1-3, fondasi:** monorepo (pnpm), Docker Compose, CI, `AGENTS.md`, ADR 1-5, GitHub Project beserta issue.
 - **M1, minggu 1:** core-api (auth, peran, order, state machine) lengkap dengan unit test, migrasi, dan seed.
 - **M2, minggu 2:** alur pemesanan lengkap: form bertahap, unggah bukti (MinIO), verifikasi admin, landing page, dan kerangka React.
-- **M3, minggu 3:** outbox, RabbitMQ, tracking-service, halaman lacak, rate limit dan cache Redis. Di titik ini bukti microservices dan event-driven sudah ada, jadi lamaran bisa dikirim.
+- **M3, minggu 3:** outbox, RabbitMQ, tracking-service, halaman lacak, rate limit dan cache Redis. Di titik ini arsitektur microservices dan event-driven sudah terbukti berjalan.
 - **M4, minggu 4:** notification-service, dashboard admin, teknisi, dan owner, serta tampilan antrean dan estimasi.
 - **M5, minggu 5:** pengerasan: uji integrasi dan e2e, uji beban, keamanan, aksesibilitas, Lighthouse, OpenAPI, ERD, runbook, dan video demo.
 - **M6, minggu 6:** cadangan waktu, perapian, dan persiapan hosting.
@@ -222,13 +222,13 @@ Setiap issue punya kriteria penerimaan, dikerjakan lewat satu cabang dan satu PR
 Risiko:
 
 - **Cakupan membengkak.** Mitigasi: versi 1 dibekukan, ide baru masuk backlog versi 2.
-- **Waktu terbatas karena kuliah dan lamaran.** Mitigasi: M3 sebagai titik minimum.
+- **Waktu terbatas karena kuliah.** Mitigasi: M3 sebagai titik minimum.
 - **Kode bantuan AI yang tidak dipahami.** Mitigasi: kode hanya di-merge kalau bisa dijelaskan.
 - **Kebocoran data pribadi.** Mitigasi: bagian 10.
 
 Perlu diputuskan owner: siapa menanggung ongkir pergi-pulang, kebijakan refund dan garansi, batas waktu pembayaran dan masa penyimpanan data, kapasitas pengerjaan per hari, dan aturan selisih biaya saat QC.
 
-## 17. Peta ke syarat lowongan
+## 17. Kompetensi yang didemonstrasikan
 
 - **Node.js:** semua service ditulis dengan TypeScript di Node.js.
 - **Microservices dan broker:** core-api, tracking-service, dan notification-service dengan RabbitMQ (bagian 6).
@@ -236,5 +236,3 @@ Perlu diputuskan owner: siapa menanggung ongkir pergi-pulang, kebijakan refund d
 - **Unit test dan SOLID:** bagian 11.
 - **PostgreSQL dan Redis:** skema, indeks, transaksi, `EXPLAIN ANALYZE`, rate limit, dan cache (bagian 7 dan 10).
 - **Agile dan dokumentasi:** GitHub Project, issue, PR, README, OpenAPI, ERD, dan ADR (bagian 14 dan 15).
-
-Tidak ada jaminan lolos. Sebagian lowongan menuntut pengalaman bertahun-tahun; proyek ini adalah bukti kemampuan, bukan pengganti pengalaman itu.
