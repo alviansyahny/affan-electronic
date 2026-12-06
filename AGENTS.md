@@ -6,7 +6,7 @@ Web untuk jasa bore up (balap) power amplifier "Affan Electronic": landing page,
 
 ## Tentang pemilik proyek
 
-Pemilik masih pemula dalam setup dan tooling, dan sedang belajar. Jelaskan setiap langkah dengan bahasa sederhana: apa yang dilakukan, kenapa, dan cara memeriksa hasilnya. Jangan berasumsi pemilik paham terminal.
+Pemilik sedang mendalami tooling dan setup. Jelaskan setiap langkah dengan bahasa sederhana: apa yang dilakukan, kenapa, dan cara memeriksa hasilnya. Jangan berasumsi pemilik paham terminal.
 
 ## Stack
 
