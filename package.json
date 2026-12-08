@@ -15,7 +15,9 @@
     "build": "pnpm -r run build",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
     "dev:web": "pnpm --filter @affan-electronic/web dev",
-    "dev:core-api": "pnpm --filter @affan-electronic/core-api start:dev"
+    "dev:core-api": "pnpm --filter @affan-electronic/core-api start:dev",
+    "dev:tracking": "pnpm --filter @affan-electronic/tracking-service start:dev",
+    "dev:notification": "pnpm --filter @affan-electronic/notification-service start:dev"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
