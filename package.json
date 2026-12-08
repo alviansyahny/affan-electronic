@@ -9,11 +9,13 @@
     "lint": "eslint .",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "typecheck": "pnpm -r run typecheck",
-    "test": "pnpm -r run test",
+    "build:contracts": "pnpm --filter @affan-electronic/contracts build",
+    "typecheck": "pnpm build:contracts && pnpm -r run typecheck",
+    "test": "pnpm build:contracts && pnpm -r run test",
     "build": "pnpm -r run build",
     "check": "pnpm lint && pnpm format:check && pnpm typecheck && pnpm test && pnpm build",
-    "dev:web": "pnpm --filter @affan-electronic/web dev"
+    "dev:web": "pnpm --filter @affan-electronic/web dev",
+    "dev:core-api": "pnpm --filter @affan-electronic/core-api start:dev"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
