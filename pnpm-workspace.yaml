@@ -3,5 +3,6 @@ packages:
   - 'services/*'
   - 'packages/*'
 allowBuilds:
+  '@parcel/watcher': false
   esbuild: false
 minimumReleaseAge: 10080
