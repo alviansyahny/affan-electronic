@@ -17,7 +17,11 @@
     "dev:web": "pnpm --filter @affan-electronic/web dev",
     "dev:core-api": "pnpm --filter @affan-electronic/core-api start:dev",
     "dev:tracking": "pnpm --filter @affan-electronic/tracking-service start:dev",
-    "dev:notification": "pnpm --filter @affan-electronic/notification-service start:dev"
+    "dev:notification": "pnpm --filter @affan-electronic/notification-service start:dev",
+    "infra:up": "docker compose --env-file .env -f infra/docker-compose.yml up -d",
+    "infra:down": "docker compose --env-file .env -f infra/docker-compose.yml down",
+    "infra:ps": "docker compose --env-file .env -f infra/docker-compose.yml ps",
+    "infra:logs": "docker compose --env-file .env -f infra/docker-compose.yml logs --tail 50"
   },
   "devDependencies": {
     "@eslint/js": "10.0.1",
