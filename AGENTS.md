@@ -12,14 +12,14 @@ Pemilik sedang mendalami tooling dan setup. Jelaskan setiap langkah dengan bahas
 
 - Web: React, TypeScript, Vite, Tailwind
 - Service: Node.js, TypeScript, NestJS (core-api, tracking-service, notification-service)
-- Data: PostgreSQL (satu database per service), Redis, RabbitMQ, MinIO, Mailpit lewat Docker Compose
+- Data: PostgreSQL (satu database per service), Redis, RabbitMQ, Mailpit lewat Docker Compose
 - Test: Jest atau Vitest, Testcontainers, Playwright
 - Package manager: pnpm (workspaces)
 
 ## Batas lingkungan
 
 - Windows dengan PowerShell. Pakai perintah PowerShell yang valid, bukan bash.
-- Laptop 8 GB RAM, Docker dibatasi sekitar 3 GB. Docker hanya untuk infrastruktur (Postgres, Redis, RabbitMQ, MinIO, Mailpit). Service Node dan React dijalankan langsung dengan pnpm saat pengembangan.
+- Laptop 8 GB RAM, Docker dibatasi sekitar 3 GB. Docker hanya untuk infrastruktur (Postgres, Redis, RabbitMQ, Mailpit). Service Node dan React dijalankan langsung dengan pnpm saat pengembangan.
 - Satu container PostgreSQL dengan beberapa database. Port host PostgreSQL Docker adalah 5433, karena 5432 dipakai PostgreSQL lain di laptop ini. Jangan mematikan atau mengubah PostgreSQL itu.
 
 ## Aturan kerja

@@ -80,7 +80,7 @@ Estimasi selesai: jumlah hari kerja untuk menghabiskan unit di depan antrean pad
 
 ## 6. Arsitektur
 
-Prinsip: local-first dan hemat sumber daya. Infrastruktur (database, Redis, RabbitMQ, MinIO, Mailpit) berjalan dengan satu perintah `docker compose up`. Service Node dan aplikasi React dijalankan langsung dengan pnpm saat pengembangan agar hemat RAM (laptop 8 GB). Menjalankan semuanya di Docker disiapkan untuk demo dan hosting.
+Prinsip: local-first dan hemat sumber daya. Infrastruktur (database, Redis, RabbitMQ, Mailpit) berjalan dengan satu perintah `docker compose up`. Service Node dan aplikasi React dijalankan langsung dengan pnpm saat pengembangan agar hemat RAM (laptop 8 GB). Menjalankan semuanya di Docker disiapkan untuk demo dan hosting.
 
 Komponen:
 
@@ -89,7 +89,7 @@ Komponen:
 - **core-api (NestJS):** autentikasi, pengguna, order, pembayaran, lampiran, dan state machine. Pemilik data utama.
 - **tracking-service (NestJS):** melayani halaman pelacakan publik dari read model sendiri yang diisi lewat event. Tidak menyimpan alamat, nomor HP lengkap, atau data pembayaran.
 - **notification-service (NestJS):** mengonsumsi event dan mengirim notifikasi lewat saluran yang bisa ditukar (email; tautan WhatsApp untuk admin; WhatsApp otomatis di versi 2).
-- **Data:** PostgreSQL (database terpisah per service, dalam satu container), Redis (cache, rate limit, idempotency), RabbitMQ (broker), MinIO (penyimpanan objek S3-compatible untuk foto dan bukti bayar), dan Mailpit (email untuk pengembangan).
+- **Data:** PostgreSQL (database terpisah per service, dalam satu container), Redis (cache, rate limit, idempotency), RabbitMQ (broker), Mailpit (email untuk pengembangan), dan penyimpanan objek S3-compatible untuk foto dan bukti bayar (dipilih di M2, karena edisi komunitas MinIO sudah diarsipkan).
 
 Alur event: core-api menyimpan perubahan status, riwayat, dan satu baris outbox dalam satu transaksi. Relay outbox menerbitkan `order.created`, `order.status_changed`, dan `payment.verified` ke exchange topic RabbitMQ. tracking-service memperbarui read model-nya, notification-service mengirim notifikasi. Setiap consumer idempotent (event_id yang sudah diproses dilewati), memakai retry bertahap, dan pesan yang tetap gagal masuk dead-letter queue untuk diperiksa.
 
@@ -175,7 +175,7 @@ Teknis: React Router, TanStack Query, React Hook Form dengan Zod, dan Tailwind l
 
 ## 12. Infrastruktur: lokal dulu, hosting nanti
 
-Lokal (laptop 8 GB, Docker dibatasi sekitar 3 GB): `docker compose up` hanya menjalankan infrastruktur, yaitu satu container PostgreSQL berisi beberapa database (port host 5433, karena 5432 dipakai PostgreSQL lain di laptop ini), Redis, RabbitMQ (dengan UI manajemen), MinIO, dan Mailpit. Service Node dan aplikasi React dijalankan langsung dengan pnpm. Tersedia seed data dummy dan skrip untuk migrasi, seed, dan test. Konfigurasi untuk menjalankan semua service di dalam Docker disiapkan terpisah untuk demo akhir.
+Lokal (laptop 8 GB, Docker dibatasi sekitar 3 GB): `docker compose up` hanya menjalankan infrastruktur, yaitu satu container PostgreSQL berisi beberapa database (port host 5433, karena 5432 dipakai PostgreSQL lain di laptop ini), Redis, RabbitMQ (dengan UI manajemen), dan Mailpit. Penyimpanan objek ditambahkan di M2. Service Node dan aplikasi React dijalankan langsung dengan pnpm. Tersedia seed data dummy dan skrip untuk migrasi, seed, dan test. Konfigurasi untuk menjalankan semua service di dalam Docker disiapkan terpisah untuk demo akhir.
 
 Hosting (setelah lokal stabil): satu VPS dengan Docker Compose di belakang Caddy atau Nginx dengan HTTPS otomatis, backup `pg_dump` terjadwal ke penyimpanan objek, dan pengaturan DNS domain. Payment gateway, email transaksional, dan WhatsApp otomatis ditambahkan bertahap.
 
@@ -194,7 +194,7 @@ Angka pasti diisi saat hosting dipilih.
 
 - **M0, hari 1-3, fondasi:** monorepo (pnpm), Docker Compose, CI, `AGENTS.md`, ADR 1-5, GitHub Project beserta issue.
 - **M1, minggu 1:** core-api (auth, peran, order, state machine) lengkap dengan unit test, migrasi, dan seed.
-- **M2, minggu 2:** alur pemesanan lengkap: form bertahap, unggah bukti (MinIO), verifikasi admin, landing page, dan kerangka React.
+- **M2, minggu 2:** alur pemesanan lengkap: form bertahap, unggah bukti (penyimpanan objek S3-compatible), verifikasi admin, landing page, dan kerangka React.
 - **M3, minggu 3:** outbox, RabbitMQ, tracking-service, halaman lacak, rate limit dan cache Redis. Di titik ini arsitektur microservices dan event-driven sudah terbukti berjalan.
 - **M4, minggu 4:** notification-service, dashboard admin, teknisi, dan owner, serta tampilan antrean dan estimasi.
 - **M5, minggu 5:** pengerasan: uji integrasi dan e2e, uji beban, keamanan, aksesibilitas, Lighthouse, OpenAPI, ERD, runbook, dan video demo.
@@ -205,7 +205,7 @@ Kalau waktu mepet, potong fitur versi 1 (misalnya papan antrean atau tampilan te
 ## 15. Backlog awal
 
 1. Inisialisasi monorepo, lint, format, dan CI.
-2. Docker Compose: Postgres, Redis, RabbitMQ, MinIO, Mailpit.
+2. Docker Compose: Postgres, Redis, RabbitMQ, Mailpit.
 3. Skema `users` dan login dengan argon2id, JWT, dan refresh.
 4. RBAC dan guard peran.
 5. Skema `orders` dan `order_status_history`, migrasi, dan seed.
